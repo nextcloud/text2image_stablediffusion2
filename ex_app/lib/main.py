@@ -178,6 +178,13 @@ def background_thread_task():
                 continue
             task = next.get('task')
             provider_id = next.get("provider", {}).get("name")
+        except (
+            niquests.exceptions.ConnectionError,
+            niquests.exceptions.Timeout,
+        ) as e:
+            log(nc, LogLvl.INFO, f"Temporary error fetching the next task, will retry: {e}")
+            wait_for_task(5)
+            continue
         except Exception as e:
             print(str(e))
             log(nc, LogLvl.ERROR, str(e))
