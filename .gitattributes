@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The shell scripts run in the Linux image, a CRLF checkout on Windows would break them
+*.sh text eol=lf
