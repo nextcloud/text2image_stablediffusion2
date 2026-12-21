@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.5.0] - 2026-12-21
+
+### Added
+* support for NC36
+* Fall back to the CPU with a clear error in the log when CUDA is not available
+
+### Changed
+* The downloaded model is kept in the persistent storage, so an app update no longer downloads it again. After this update it is downloaded once more (about 7 GB)
+* Python dependencies are managed with poetry
+* The image is built on python:3.11-slim instead of the CUDA base image, which makes it smaller
+* Updated transformers to 5.x and diffusers to 0.43
+* HaRP: FRP is installed from its releases
+
+### Fixed
+* Retry the task poll on connection errors instead of logging them as errors
+
 ## [1.4.0] - 2026-07-31
 
 ### Added
