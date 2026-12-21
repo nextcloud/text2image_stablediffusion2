@@ -60,6 +60,14 @@ if [ -f /frpc.toml ] && [ -n "$HP_SHARED_KEY" ]; then
     frpc -c /frpc.toml &
 fi
 
+# Keep the downloaded model in the persistent storage, so a new container (e.g. after an app update)
+# does not download it again
+if [ -z "$HF_HOME" ] && [ -n "$APP_PERSISTENT_STORAGE" ]; then
+    export HF_HOME="$APP_PERSISTENT_STORAGE/model_files"
+    mkdir -p -m 750 "$HF_HOME"
+fi
+echo "Storing models in ${HF_HOME:-the default Hugging Face cache}"
+
 # Start the main application (launch cmd for ExApp is an argument for this script)
 echo "Starting application: $@"
 exec "$@"
